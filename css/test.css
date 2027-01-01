@@ -1,0 +1,185 @@
+/* =========================================
+   Base & Reset (Apple Design System)
+   ========================================= */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #f5f5f7; /* canvas-parchment */
+    color: #1d1d1f; /* ink / body */
+    font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+    font-size: 17px; /* body */
+    font-weight: 400;
+    line-height: 1.47;
+    letter-spacing: -0.374px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 80px 24px; /* section / lg */
+    -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================
+   Main Container (store-utility-card)
+   ========================================= */
+.container {
+    width: 100%;
+    max-width: 560px;
+    background-color: #ffffff; /* canvas */
+    border: 1px solid #e0e0e0; /* hairline */
+    border-radius: 18px; /* rounded.lg */
+    padding: 32px 24px; /* xl / lg */
+}
+
+/* =========================================
+   Input Form (search-input + button-primary)
+   ========================================= */
+form {
+    display: flex;
+    align-items: center;
+    gap: 12px; /* sm */
+    margin-bottom: 24px; /* lg */
+}
+
+form input[type="text"] {
+    flex: 1;
+    height: 44px; /* search-input */
+    padding: 12px 20px;
+    background-color: #ffffff; /* canvas */
+    color: #1d1d1f; /* ink */
+    font-family: inherit;
+    font-size: 17px; /* body */
+    font-weight: 400;
+    line-height: 1.47;
+    letter-spacing: -0.374px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 9999px; /* rounded.pill */
+    outline: none;
+}
+
+form input[type="text"]:focus {
+    outline: 2px solid #0071e3; /* primary-focus */
+    outline-offset: -1px;
+}
+
+form button[type="button"] {
+    height: 44px;
+    padding: 11px 22px; /* button-primary */
+    background-color: #0066cc; /* primary (Action Blue) */
+    color: #ffffff; /* on-primary */
+    font-family: inherit;
+    font-size: 17px; /* body */
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.374px;
+    border: none;
+    border-radius: 9999px; /* rounded.pill */
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.12s ease;
+}
+
+form button[type="button"]:focus-visible {
+    outline: 2px solid #0071e3; /* primary-focus */
+    outline-offset: 2px;
+}
+
+form button[type="button"]:active {
+    transform: scale(0.95); /* system-wide micro-interaction */
+}
+
+/* =========================================
+   Todo List (.showList / #showList)
+   ========================================= */
+.showList {
+    width: 100%;
+}
+
+#showList {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+}
+
+#showList li {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* xs */
+    padding: 17px 4px; /* md / xxs */
+    border-top: 1px solid #f0f0f0; /* divider-soft */
+}
+
+#showList li:first-child {
+    border-top: 1px solid #e0e0e0; /* hairline */
+}
+
+/* Todo 텍스트 (span 분리 구조 대응) */
+#showList li span {
+    flex: 1;
+    color: #1d1d1f; /* ink */
+    font-size: 17px; /* body */
+    font-weight: 400;
+    line-height: 1.47;
+    letter-spacing: -0.374px;
+    word-break: break-word;
+}
+
+/* =========================================
+   List Item Buttons (button-pearl-capsule / button-dark-utility)
+   ========================================= */
+#showList li button {
+    padding: 8px 14px; /* button-pearl-capsule */
+    background-color: #fafafc; /* surface-pearl */
+    color: #333333; /* ink-muted-80 */
+    font-family: inherit;
+    font-size: 14px; /* caption */
+    font-weight: 400;
+    line-height: 1.29;
+    letter-spacing: -0.224px;
+    border: 1px solid #e0e0e0; /* hairline */
+    border-radius: 11px; /* rounded.md */
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.12s ease;
+}
+
+#showList li button:focus-visible {
+    outline: 2px solid #0071e3; /* primary-focus */
+    outline-offset: 2px;
+}
+
+#showList li button:active {
+    transform: scale(0.95);
+}
+
+/* 마지막 버튼(삭제 버튼)을 다크 유틸리티 버튼으로 구분 */
+#showList li button:last-of-type {
+    background-color: #1d1d1f; /* ink */
+    color: #ffffff; /* on-dark */
+    border: none;
+    border-radius: 8px; /* rounded.sm */
+    padding: 8px 15px; /* button-dark-utility */
+}
+
+/* =========================================
+   Responsive (Phone ≤ 640px)
+   ========================================= */
+@media (max-width: 640px) {
+    body {
+        padding: 48px 16px;
+    }
+
+    .container {
+        padding: 24px 17px;
+    }
+
+    form {
+        gap: 8px;
+    }
+}

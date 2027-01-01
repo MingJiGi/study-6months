@@ -51,7 +51,6 @@ addBtn.addEventListener("click", () => {
     let removeBtn = document.createElement("button");
     removeBtn.textContent = "remove"
     li.append(removeBtn);
-
     removeBtn.addEventListener("click", () => {
         li.remove();
     })
